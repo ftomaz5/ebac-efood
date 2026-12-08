@@ -28,6 +28,11 @@ export const LinkHome = styled(Link)`
   text-decoration: none;
 `
 
-export const Carrinho = styled.span`
+export const Carrinho = styled.button`
+  background: none;
+  border: none;
   color: ${cores.rosa};
+  font-size: 18px;
+  font-weight: 900;
+  cursor: pointer;
 `

@@ -1,5 +1,6 @@
 import estrela from '../../assets/estrela.svg'
 import { Restaurante as RestauranteType } from '../../data'
+import { capitalizar, resumir } from '../../utils'
 import {
   Botao,
   Card,
@@ -19,22 +20,21 @@ type Props = {
 
 const Restaurante = ({ restaurante }: Props) => (
   <Card>
-    <Imagem src={restaurante.imagem} alt={restaurante.titulo} />
+    <Imagem src={restaurante.capa} alt={restaurante.titulo} />
     <Tags>
-      {restaurante.tags.map((tag) => (
-        <Tag key={tag}>{tag}</Tag>
-      ))}
+      {restaurante.destacado && <Tag>Destaque da semana</Tag>}
+      <Tag>{capitalizar(restaurante.tipo)}</Tag>
     </Tags>
     <Conteudo>
       <Cabecalho>
         <Titulo>{restaurante.titulo}</Titulo>
         <Nota>
-          {restaurante.nota}
+          {restaurante.avaliacao}
           <img src={estrela} alt="estrela" />
         </Nota>
       </Cabecalho>
-      <Descricao>{restaurante.descricao}</Descricao>
-      <Botao to="/perfil">Saiba mais</Botao>
+      <Descricao>{resumir(restaurante.descricao, 250)}</Descricao>
+      <Botao to={`/perfil/${restaurante.id}`}>Saiba mais</Botao>
     </Conteudo>
   </Card>
 )

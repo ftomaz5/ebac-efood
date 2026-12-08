@@ -1,7 +1,9 @@
 import { useEffect } from 'react'
+import { useDispatch } from 'react-redux'
 
 import fechar from '../../assets/fechar.svg'
 import { Prato } from '../../data'
+import { abrir, adicionar } from '../../store/reducers/carrinho'
 import { formataPreco } from '../../utils'
 import { Botao, BotaoFechar, Conteudo, Foto, Informacoes, Overlay, Tela } from './styles'
 
@@ -11,6 +13,14 @@ type Props = {
 }
 
 const Modal = ({ prato, aoFechar }: Props) => {
+  const dispatch = useDispatch()
+
+  const adicionarAoCarrinho = () => {
+    dispatch(adicionar(prato))
+    aoFechar()
+    dispatch(abrir())
+  }
+
   useEffect(() => {
     const fecharComEsc = (evento: KeyboardEvent) => {
       if (evento.key === 'Escape') aoFechar()
@@ -31,7 +41,7 @@ const Modal = ({ prato, aoFechar }: Props) => {
           <h3>{prato.nome}</h3>
           <p>{prato.descricao}</p>
           <p>Serve: {prato.porcao}</p>
-          <Botao type="button">Adicionar ao carrinho - {formataPreco(prato.preco)}</Botao>
+          <Botao type="button" onClick={adicionarAoCarrinho}>Adicionar ao carrinho - {formataPreco(prato.preco)}</Botao>
         </Informacoes>
       </Conteudo>
     </Tela>

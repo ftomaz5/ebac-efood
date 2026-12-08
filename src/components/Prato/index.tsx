@@ -1,16 +1,20 @@
 import { Prato as PratoType } from '../../data'
+import { resumir } from '../../utils'
 import { Botao, Card, Descricao, Imagem, Titulo } from './styles'
 
 type Props = {
   prato: PratoType
+  aoClicar: () => void
 }
 
-const Prato = ({ prato }: Props) => (
+const Prato = ({ prato, aoClicar }: Props) => (
   <Card>
-    <Imagem src={prato.imagem} alt={prato.titulo} />
-    <Titulo>{prato.titulo}</Titulo>
-    <Descricao>{prato.descricao}</Descricao>
-    <Botao type="button">Adicionar ao carrinho</Botao>
+    <Imagem src={prato.foto} alt={prato.nome} />
+    <Titulo>{prato.nome}</Titulo>
+    <Descricao>{resumir(prato.descricao, 160)}</Descricao>
+    <Botao type="button" onClick={aoClicar}>
+      Adicionar ao carrinho
+    </Botao>
   </Card>
 )
 

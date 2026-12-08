@@ -28,3 +28,10 @@ export const Container = styled.div`
   margin: 0 auto;
   padding: 0 16px;
 `
+
+export const Mensagem = styled.p`
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+  padding: 80px 0;
+`
